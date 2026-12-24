@@ -1,0 +1,18 @@
+# Personal planning and settings
+PROJECT_PLAN.md
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# Never commit anything about people who test a finger
+Volunteer Data/
+volunteer-data/
+
+# Secrets
+.env
+.env.*
+
+__pycache__/
+
+# Office lock files
+~$*
