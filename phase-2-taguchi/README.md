@@ -2,6 +2,20 @@
 
 **Status: all 27 coupons are printed. No tensile results yet.** Results will be added here as coupons are tested.
 
+<img src="../images/coupons-laid-out.jpg" alt="All 27 coupons laid out on a table" width="480">
+
+## Why test this?
+
+TPU and PLA don't bond well to each other. SnapmakerOrca can weave them together with **interlocking beams**, but I found very little published data on how well that works.
+
+| Not bonding: PLA strands peel off the TPU | Interlocked: beams held in place |
+|:---:|:---:|
+| <img src="../images/interface-not-bonding.jpg" alt="White PLA strands coming loose from black TPU" height="340"> | <img src="../images/interface-interlocked.jpg" alt="White PLA beams held in a black TPU coupon" height="340"> |
+
+![Slicer preview of three bars: no interlocking, depth 4, and depth 2](../images/interlocking-depth-preview.png)
+
+*Slicer preview, top to bottom: no interlocking, beam depth 4, beam depth 2.*
+
 ## The experiment
 
 13 settings at 3 levels each would take 3^13 = 1,594,323 combinations to test in full. A Taguchi L27 array screens the main effect of each setting in 27 runs.
@@ -23,6 +37,10 @@ Each coupon uses ASTM D638 Type III geometry, 14 mm thick: a rigid core sealed i
 | Wall count | 1 | 2 | 3 |
 | Top/bottom layers | 1 | 2 | 3 |
 | Max volumetric speed | 0.9× | 1.0× | 1.1× preset |
+
+![The run table for all 27 coupons](../images/l27-run-table.png)
+
+*All 27 runs. The same table is in `L27_run_table.csv`.*
 
 Materials: Overture PLA, PETG and ABS; Siraya Tech Flex TPU 95A, Flex TPU 85A and Rebound PEBA 95A.
 
@@ -48,6 +66,26 @@ Materials: Overture PLA, PETG and ABS; Siraya Tech Flex TPU 95A, Flex TPU 85A an
 ![Load curves from the 4-run bend experiment](../images/mini-experiment-load-curves.jpg)
 
 Before the L27, I ran a 4-run array in 3-point bending as an earlier, smaller study. It varied the inner material, infill type and beam depth. Inner material had the largest effect on peak load, and beam depth and infill type had much smaller ones. With one specimen per run, treat this as a check of the method, not as a finding. The data is in the workbook.
+
+| The four coupons before testing | After testing, with a permanent bend |
+|:---:|:---:|
+| <img src="../images/mini-experiment-coupons.jpg" alt="Four red rectangular bars side by side" height="300"> | <img src="../images/mini-experiment-after-test.jpg" alt="Four red bars left bent after testing" height="300"> |
+
+### How a Taguchi array works, using this experiment
+
+Three settings with two options each would normally take 2^3 = 8 tests. The array picks 4 that still cover every option equally.
+
+![The two options for each setting, and the four experiments](../images/mini-experiment-array.png)
+
+Each coupon then gives a result, here a load in pounds-force:
+
+![Result for each of the four experiments](../images/mini-experiment-loads.png)
+
+Add up the results for each option of each setting. The bigger the difference between the two totals, the more that setting mattered:
+
+![Summed results, difference and rank for each setting](../images/mini-experiment-main-effects.png)
+
+This saves work, but it assumes the settings don't strongly affect each other.
 
 ## Limits
 
